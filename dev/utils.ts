@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import QlueLsWorker from "./qluels.worker?worker";
 import SwlsWorker from "./swls.worker?worker";
+import TraqulaWorker from "./traqula.worker?worker";
 
 /**
  * Create a qlue-ls language-server worker and resolve once its WASM is initialized.
@@ -22,6 +23,16 @@ export function createSwlsWorker(): Promise<Worker> {
     //   if (event.data?.type === "ready") resolve(worker);
     // };
     resolve(worker);
+  });
+}
+
+export function createTraqulaWorker(): Promise<Worker> {
+  return new Promise((resolve) => {
+    const worker = new TraqulaWorker({ name: "traqula-ls" });
+    worker.onmessage = (event) => {
+      console.log(event);
+      if (event.data === "ready") resolve(worker);
+    };
   });
 }
 

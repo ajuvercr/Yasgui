@@ -123,6 +123,7 @@ export default defineConfig({
             yasqe: resolve(__dirname, "dev/yasqe.html"),
             yasr: resolve(__dirname, "dev/yasr.html"),
             swls: resolve(__dirname, "dev/swls.html"),
+            traqula: resolve(__dirname, "dev/traqula.html"),
           },
         },
       },
